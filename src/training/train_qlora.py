@@ -76,6 +76,8 @@ def train_model():
         bf16=True,
         optim="paged_adamw_8bit",
         logging_steps=50,
+        logging_first_step=True,
+        log_level="info",
         eval_strategy="epoch",
         save_strategy="epoch",
         save_total_limit=2,

@@ -58,6 +58,8 @@ def train_model():
         warmup_ratio=0.05,
         bf16=True,
         logging_steps=50,
+        logging_first_step=True,
+        log_level="info",
         eval_strategy="epoch",
         save_strategy="epoch",
         save_total_limit=2,
