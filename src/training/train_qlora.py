@@ -7,6 +7,7 @@ from datasets import load_dataset
 from peft import LoraConfig, prepare_model_for_kbit_training
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 from trl import SFTConfig, SFTTrainer
+from transformers import EarlyStoppingCallback
 
 MODEL_ID = "Qwen/Qwen2.5-1.5B-Instruct"
 DATA_DIR = Path("data/processed")
@@ -86,6 +87,7 @@ def train_model():
         greater_is_better=False,
         dataset_text_field="text",
         report_to="none",
+        
     )
 
     trainer = SFTTrainer(
@@ -95,6 +97,7 @@ def train_model():
         eval_dataset=dataset["validation"],
         peft_config=lora_config,
         processing_class=tokeniser,
+        callbacks=[EarlyStoppingCallback(early_stopping_patience=2)],
     )
 
     trainer.model.print_trainable_parameters()

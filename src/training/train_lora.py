@@ -6,6 +6,7 @@ from datasets import load_dataset
 from peft import LoraConfig, PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from trl import SFTConfig, SFTTrainer
+from transformers import EarlyStoppingCallback
 
 Model_ID = "Qwen/Qwen2.5-1.5B-Instruct"
 DATA_DIR = Path("data/processed")
@@ -76,7 +77,8 @@ def train_model():
         train_dataset=dataset["train"],
         eval_dataset=dataset["validation"],
         peft_config=lora_config,
-        processing_class=tokenizer
+        processing_class=tokenizer,
+        callbacks=[EarlyStoppingCallback(early_stopping_patience=2)],
     )
 
     trainer.model.print_trainable_parameters()
