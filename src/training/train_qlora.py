@@ -73,7 +73,7 @@ def train_model():
         gradient_accumulation_steps=2,
         learning_rate=2e-4,
         lr_scheduler_type="cosine",
-        warmup_ratio=100,
+        warmup_steps=100,
         bf16=True,
         optim="paged_adamw_8bit",
         logging_steps=50,
