@@ -1,0 +1,4 @@
+Modèle,bleu,rouge1,rougeL,bertscore
+Initial,6.5,0.3612,0.2031,0.8647
+LoRA,27.03,0.5594,0.408,0.9188
+QLoRA,26.76,0.56,0.4004,0.9172
