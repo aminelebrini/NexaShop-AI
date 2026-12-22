@@ -1,36 +1,9 @@
 
 services:
-  vllm:
-    image: vllm/vllm-openai:latest
-    command:
-      - --model
-      - /model
-      - --dtype
-      - float16
-      - --gpu-memory-utilization
-      - "0.85"
-      - --max-model-len
-      - "2048"
-      - --port
-      - "8000"
-    volumes:
-      - ./models/merged_model:/model
-    ports:
-      - "8000:8000"
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
-
   streamlit:
     build: .
-    depends_on:
-      - vllm
+    network_mode: host
+    env_file:
+      - .env
     environment:
-      VLLM_URL: http://vllm:8000/v1
-      MODEL_NAME: /model
-    ports:
-      - "8501:8501"
+      LLM_API_URL: ${LLM_API_URL:-http://localhost:11434/v1}

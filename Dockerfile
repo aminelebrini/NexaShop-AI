@@ -1,7 +1,7 @@
 FROM python:3.11-slim
 
 WORKDIR /app
-RUN pip install --no-cache-dir streamlit openai
+RUN pip install --no-cache-dir streamlit openai python-dotenv
 COPY src/app/app.py src/app/app.py
 
 EXPOSE 8501
