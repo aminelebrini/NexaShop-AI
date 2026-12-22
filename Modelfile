@@ -1,0 +1,1 @@
+FROM ./models/qwen_lora_q8_0.gguf
